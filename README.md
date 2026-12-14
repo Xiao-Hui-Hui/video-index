@@ -14,6 +14,20 @@
 
 **系统要求**：Windows 10（1809 及以上）或 Windows 11，需要 WebView2 Runtime。Win11 和较新的 Win10 已自带；若启动失败，从 [微软官网](https://developer.microsoft.com/microsoft-edge/webview2/) 安装 Evergreen Runtime。
 
+## 界面预览
+
+**主界面** —— 左侧标签栏，右侧卡片网格。每张卡片显示代表帧、时长、大小、点击次数，鼠标悬停 300ms 后在卡片内轮播 8 帧画面。
+
+![主界面](docs/screenshots/index02.png)
+
+**设置页** —— 抽帧开关、缓存上限与清理、推荐权重的 10 个系数都可调。
+
+![设置](docs/screenshots/setting01.png)
+
+**首次打开** —— 列表为空时会提示导入方式，支持点击按钮选文件，也可以直接把视频或文件夹拖进窗口。
+
+![空状态](docs/screenshots/index01.png)
+
 ## 功能
 
 - **导入**：文件多选、拖拽文件夹、递归扫描，按规范化路径去重（同一文件大小写不同也能识别）
