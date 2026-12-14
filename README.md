@@ -67,13 +67,30 @@ cargo test
 
 覆盖推荐公式、查询过滤、标签聚合、设置解析、子进程超时等 25 个用例。
 
-## 打包（免安装绿色版）
+## 打包（维护者）
 
-```bash
-npm run tauri build -- --no-bundle
+仓库不包含 ffmpeg 二进制，首次打包前需要先按上一节编译出 `tools/ffmpeg.exe` 与 `tools/ffprobe.exe`。
+
+然后执行发布脚本：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\release.ps1
 ```
 
-产物为 `src-tauri/target/release/video-index.exe`。分发时按以下结构组织：
+它做三件事：`tauri build --no-bundle` → 组装 `dist-portable\VideoIndex`（exe + tools）→ 压缩为 `dist-portable\VideoIndex-<version>.zip`。
+
+- 加 `-SkipBuild` 可跳过编译，只重新组装与打包
+- `dist-portable\VideoIndex\data\` 会被保留，方便继续用同一个目录测试
+- zip 从临时目录构建，**永远不包含 `data\`**
+- 检测到程序正在运行时会中止并提示先关闭
+
+发布到 GitHub：
+
+```powershell
+gh release create v0.1.0 dist-portable\VideoIndex-0.1.0.zip --title "VideoIndex v0.1.0" --notes "发行说明"
+```
+
+### 分发包结构
 
 ```
 VideoIndex/
